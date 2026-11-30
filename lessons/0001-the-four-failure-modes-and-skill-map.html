@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lição 0001 — Os 4 Modos de Falha e o Mapa de Skills</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <main>
+    <header class="lesson-header">
+      <p class="kicker">Lição 0001 · Tempo estimado: 5 min</p>
+      <h1>Os 4 Modos de Falha e Qual Skill Chamar</h1>
+      <p class="subtitle">Como transformar o ecossistema do Matt Pocock em um mapa mental simples para projetos existentes e futuros.</p>
+    </header>
+
+    <div class="callout">
+      <p><strong>Ganho desta lição:</strong> ao final destes 5 minutos, você vai saber olhar para qualquer tarefa — em um projeto legado ou novo — e escolher na hora qual skill (ou repositório) do Matt usar, sem precisar decorar 27 nomes.</p>
+    </div>
+
+    <h2>1. Por que essas 27 skills existem?</h2>
+    <p>No <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">README de <code>mattpocock/skills</code></a>, Matt resume tudo a <strong>4 modos de falha</strong> recorrentes quando programamos com agentes de IA:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Modo de falha</th>
+          <th>Sintoma no dia a dia</th>
+          <th>Cura no kit do Matt</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Desalinhamento</strong></td>
+          <td>O agente constrói rápido — mas não era bem o que você queria.</td>
+          <td><code>/grill-with-docs</code> (no repo) ou <code>/grill-me</code> (fora de repo).</td>
+        </tr>
+        <tr>
+          <td><strong>2. Verbosidade / jargão solto</strong></td>
+          <td>O agente usa 20 palavras para explicar um conceito do domínio e nomeia tudo inconsistente.</td>
+          <td><code>GLOSSARY.md</code> + ADRs criados ao vivo via <code>/domain-modeling</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Código não funciona</strong></td>
+          <td>Sem loop de feedback rápido, o agente "chuta" correções no escuro.</td>
+          <td><code>/tdd</code> (fatia vermelha → verde) e <code>/diagnosing-bugs</code> (reproduzir antes de teorizar).</td>
+        </tr>
+        <tr>
+          <td><strong>4. Bola de lama</strong></td>
+          <td>Agentes aceleram a entropia: o código cresce rápido e fica horrível de manter.</td>
+          <td><code>/improve-codebase-architecture</code> (busca <em>deep modules</em> a cada poucos dias).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Um fluxo principal + três entradas para projetos existentes</h2>
+    <p>Segundo o roteador oficial <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md" target="_blank" rel="noopener"><code>/ask-matt</code></a>, você não precisa memorizar 27 skills. Pense em <strong>dois caminhos</strong>:</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Projetos futuros (ou feature nova)</h3>
+        <p><strong>Pré-condição (1× por repo):</strong> <code>/setup-matt-pocock-skills</code>.</p>
+        <div class="flow">
+          <span class="step">/grill-with-docs</span><span class="arrow">→</span>
+          <span class="step">/to-spec</span><span class="arrow">→</span>
+          <span class="step">/to-tickets</span><span class="arrow">→</span>
+          <span class="step">/implement</span><span class="arrow">→</span>
+          <span class="step">/retro</span>
+        </div>
+        <p><strong>Regra de contexto:</strong> mantenha <code>grill → spec → tickets</code> na mesma janela (respeitando a <a href="https://www.aihero.dev/ai-coding-dictionary/smart-zone" target="_blank" rel="noopener"><em>smart zone</em></a>). Depois, limpe o contexto (<code>/clear</code>) entre cada <code>/implement</code> — ou rode tudo em paralelo com <code>/implement-spec</code>.</p>
+      </div>
+
+      <div class="card">
+        <h3>Projetos existentes (uso imediato)</h3>
+        <p>Use as <strong>entradas diretas</strong> (<em>on-ramps</em>) sem precisar reescrever o projeto:</p>
+        <ul>
+          <li><strong>Código ficando bagunçado?</strong> → <code>/improve-codebase-architecture</code></li>
+          <li><strong>Bug difícil ou regressão?</strong> → <code>/diagnosing-bugs</code></li>
+          <li><strong>Issues/PRs acumulando?</strong> → <code>/triage</code> (só para issues que <em>outros</em> abriram; nunca triar tickets do <code>/to-tickets</code>)</li>
+          <li><strong>Revisar um branch/PR?</strong> → <code>/code-review</code></li>
+          <li><strong>Mudança gigante demais para 1 sessão?</strong> → <code>/wayfinder</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <p><strong>E os outros 3 repositórios?</strong> Deixe <code>sandcastle</code> (rodar agentes em sandboxes isolados via <code>sandcastle.run()</code>) e <code>ts-reset</code> (melhorar tipos padrão do TypeScript) para a Fase 2 da sua missão, e use <code>dictionary-of-ai-coding</code> como consulta rápida. Veja o resumo imprimível em <a href="../reference/matt-toolkit-map.html">Mapa de Referência</a>.</p>
+
+    <h2>3. Prática ativa (Teste seu reflexo)</h2>
+    <p>Escolha a ação mais adequada em cada cenário real. O feedback é imediato.</p>
+
+    <div class="score-bar">
+      <span>Progresso do quiz</span>
+      <span id="score-text">0 / 4 respondidas</span>
+    </div>
+
+    <div class="quiz" id="quiz">
+      <div class="question" data-answer="2">
+        <p class="question-prompt">1. Você abriu seu repositório <code>sentinel-br-osint</code> e quer planejar uma nova funcionalidade de alertas, deixando vocabulário e decisões registrados.</p>
+        <div class="options">
+          <button class="option-btn" data-idx="0">Rodar /triage para categorizar o pedido</button>
+          <button class="option-btn" data-idx="1">Rodar /wayfinder para mapear a arquitetura</button>
+          <button class="option-btn" data-idx="2">Rodar /grill-with-docs para alinhar e documentar</button>
+          <button class="option-btn" data-idx="3">Rodar /grill-me para gerar um glossário</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question" data-answer="0">
+        <p class="question-prompt">2. Um script em produção começou a falhar de forma intermitente depois de dois deploys e você ainda não sabe a causa.</p>
+        <div class="options">
+          <button class="option-btn" data-idx="0">Rodar /diagnosing-bugs exigindo falha reproduzível primeiro</button>
+          <button class="option-btn" data-idx="1">Rodar /tdd escrevendo toda a especificação</button>
+          <button class="option-btn" data-idx="2">Rodar /code-review comparando branches em paralelo</button>
+          <button class="option-btn" data-idx="3">Rodar /retro alterando imediatamente o código</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question" data-answer="3">
+        <p class="question-prompt">3. Você terminou <code>/grill-with-docs</code>, gerou a spec com <code>/to-spec</code> e quebrou em 5 tickets com <code>/to-tickets</code>. Qual é o próximo passo manual recomendado?</p>
+        <div class="options">
+          <button class="option-btn" data-idx="0">Rodar /triage nos tickets recém criados</button>
+          <button class="option-btn" data-idx="1">Rodar /wayfinder antes de cada ticket</button>
+          <button class="option-btn" data-idx="2">Rodar /grill-me limpando todo o histórico</button>
+          <button class="option-btn" data-idx="3">Rodar /implement limpando contexto entre tickets</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question" data-answer="1">
+        <p class="question-prompt">4. Seu projeto existente cresceu rápido com ajuda de IA e agora qualquer mudança pequena quebra três arquivos diferentes.</p>
+        <div class="options">
+          <button class="option-btn" data-idx="0">Rodar /setup-matt-pocock-skills para refatorar módulos antigos</button>
+          <button class="option-btn" data-idx="1">Rodar /improve-codebase-architecture buscando módulos mais profundos</button>
+          <button class="option-btn" data-idx="2">Rodar /pr documentando portas sem retorno</button>
+          <button class="option-btn" data-idx="3">Rodar /wizard automatizando testes de regressão</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>Fonte primária recomendada:</strong> leia o guia <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md" target="_blank" rel="noopener"><code>ask-matt/SKILL.md</code></a> (cópia local em <code>/home/antigravity/mattpocock/skills/skills/engineering/ask-matt/SKILL.md</code>) — em 3 minutos ele conecta todas as 27 skills em um único mapa.</p>
+    </div>
+
+    <footer class="lesson-footer">
+      <p><strong>Dúvidas ou quer aprofundar?</strong> Pergunte direto ao agente no chat — ele é seu professor neste workspace e vai registrar seu progresso em <code>learning-records/</code> para calibrar a <strong>Lição 0002</strong>.</p>
+      <p>Referência vinculada: <a href="../reference/matt-toolkit-map.html">Mapa de Referência do Ecossistema Matt Pocock</a></p>
+    </footer>
+  </main>
+
+  <script>
+    const explanations = [
+      "Correto! Como você está dentro de um repositório, /grill-with-docs faz a entrevista em árvore e já grava GLOSSARY.md e ADRs. (/grill-me é stateless e não cria glossário.)",
+      "Correto! /diagnosing-bugs proíbe teorizar no escuro: primeiro cria um comando que falha de forma reproduzível, depois minimiza, testa hipóteses e fecha com teste de regressão.",
+      "Correto! Tickets gerados por /to-tickets já nascem prontos para agente (não passam por /triage). Limpar o contexto entre cada /implement mantém o modelo dentro da smart zone.",
+      "Correto! /improve-codebase-architecture faz uma varredura de saúde arquitetural procurando oportunidades de deep modules (interfaces menores escondendo mais complexidade)."
+    ];
+    let answered = 0;
+    let correct = 0;
+    const scoreText = document.getElementById("score-text");
+
+    document.querySelectorAll(".question").forEach((q, qi) => {
+      const right = Number(q.dataset.answer);
+      const fb = q.querySelector(".feedback");
+      const btns = q.querySelectorAll(".option-btn");
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (q.dataset.done) return;
+          q.dataset.done = "1";
+          answered++;
+          const picked = Number(btn.dataset.idx);
+          btns.forEach((b) => (b.disabled = true));
+          if (picked === right) {
+            correct++;
+            btn.classList.add("correct");
+            fb.className = "feedback show ok";
+            fb.textContent = explanations[qi];
+          } else {
+            btn.classList.add("wrong");
+            btns[right].classList.add("correct");
+            fb.className = "feedback show err";
+            fb.textContent = "Quase! " + explanations[qi].replace("Correto! ", "");
+          }
+          scoreText.textContent = `${correct} / ${answered} acertos (total: 4)`;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

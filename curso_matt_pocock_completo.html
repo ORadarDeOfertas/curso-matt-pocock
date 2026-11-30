@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Curso Completo — Ecossistema Matt Pocock para Engenharia com Agentes</title>
+  <style>
+    :root {
+      --bg: #fffff8;
+      --surface: #f5f4ec;
+      --card: #ffffff;
+      --ink: #141413;
+      --muted: #5a5952;
+      --border: #dcdad0;
+      --accent: #8b2635;
+      --accent-2: #24577a;
+      --accent-soft: #f6e9eb;
+      --ok: #1b6b43;
+      --ok-bg: #e6f4ec;
+      --err: #9c2b2b;
+      --err-bg: #fbeaea;
+      --code-bg: #1e1e1c;
+      --code-ink: #f3f2eb;
+      --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141413;
+      --surface: #1d1d1b;
+      --card: #232320;
+      --ink: #eeede6;
+      --muted: #a6a49a;
+      --border: #34342f;
+      --accent: #e06c7e;
+      --accent-2: #6eb2e0;
+      --accent-soft: #2e1d20;
+      --ok: #5cd195;
+      --ok-bg: #172b21;
+      --err: #f27b7b;
+      --err-bg: #2e1818;
+      --code-bg: #0f0f0e;
+      --code-ink: #eeede6;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.65; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      min-height: 100vh;
+    }
+
+    aside.sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1.4rem 1.1rem 2rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      font-family: var(--sans);
+    }
+
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .brand h1 {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .brand .tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.55rem;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: var(--sans);
+    }
+    .icon-btn:hover { border-color: var(--accent); }
+
+    .progress-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.85rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.82rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.45rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--surface);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 0.55rem 0.65rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      line-height: 1.3;
+    }
+
+    .nav-btn:hover { background: var(--card); border-color: var(--border); }
+    .nav-btn.active {
+      background: var(--card);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .nav-btn.done .nav-num {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .sidebar-actions {
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    main.content {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.2rem 2rem 5rem;
+    }
+
+    .module { display: none; }
+    .module.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .module-kicker {
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 0.35rem;
+    }
+
+    h2.module-title {
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 0 0 0.5rem;
+    }
+
+    .module-lead {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 1.06rem;
+      margin: 0 0 1.6rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.32rem;
+      font-weight: 400;
+      margin: 2rem 0 0.7rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.2rem;
+    }
+
+    h4 {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 1.2rem 0 0.4rem;
+    }
+
+    p { margin: 0 0 0.95rem; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.1em 0.35em;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 1rem 1.15rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.83rem;
+      line-height: 1.55;
+      margin: 1rem 0 1.25rem;
+    }
+
+    pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    a { color: var(--accent); text-underline-offset: 3px; }
+
+    .callout {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.25rem 0;
+    }
+    .callout.blue { border-left-color: var(--accent-2); }
+    .callout p:last-child { margin-bottom: 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0 1.4rem;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+      margin: 1.1rem 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+    .card h4 { margin-top: 0; }
+    .card ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .card li { margin-bottom: 0.35rem; }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0.85rem 0 1.1rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+    .flow .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.32rem 0.58rem;
+    }
+    .flow .arrow { color: var(--muted); }
+
+    /* Interactive Skill Router */
+    .router-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      margin: 1.4rem 0;
+      font-family: var(--sans);
+    }
+    .router-box h4 { margin: 0 0 0.75rem; color: var(--accent); }
+    .router-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+    }
+    .pill {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0.42rem 0.8rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .pill:hover, .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .router-result {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* Quiz */
+    .quiz-section {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 2px solid var(--border);
+    }
+    .question {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+    }
+    .q-prompt {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 0.93rem;
+      margin: 0 0 0.75rem;
+    }
+    .options { display: grid; gap: 0.45rem; }
+    .opt-btn {
+      text-align: left;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+    .fb {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+    }
+    .fb.show { display: block; }
+    .fb.ok { background: var(--ok-bg); color: var(--ok); }
+    .fb.err { background: var(--err-bg); color: var(--err); }
+
+    /* Glossary Search */
+    .search-input {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--ink);
+      margin-bottom: 0.9rem;
+    }
+    .gloss-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.65rem;
+    }
+    .gloss-item strong { font-family: var(--sans); color: var(--accent); }
+
+    /* Module Footer */
+    .module-footer {
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--sans);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 0.6rem 1.05rem;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.55rem 0.95rem;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .mobile-bar {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1rem;
+      font-family: var(--sans);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar {
+        position: fixed;
+        left: -310px;
+        top: 0;
+        width: 290px;
+        z-index: 40;
+        transition: left 0.2s ease;
+      }
+      aside.sidebar.open { left: 0; box-shadow: 4px 0 24px rgba(0,0,0,0.25); }
+      .mobile-bar { display: flex; }
+      main.content { padding: 1.4rem 1.1rem 4rem; }
+    }
+
+    @media print {
+      aside.sidebar, .mobile-bar, .module-footer, .router-pills, .icon-btn { display: none !important; }
+      .layout { display: block; }
+      .module { display: block !important; page-break-after: always; }
+      body { background: #fff; color: #000; font-size: 11pt; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <button class="icon-btn" id="menu-toggle">☰ Módulos</button>
+    <strong style="font-size:0.9rem;">Curso Matt Pocock</strong>
+    <button class="icon-btn" id="theme-toggle-m">◐ Tema</button>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div>
+          <span class="tag">Curso Interativo · 7 Módulos</span>
+          <h1>Ecossistema Matt Pocock</h1>
+        </div>
+        <button class="icon-btn" id="theme-toggle" title="Alternar tema">◐</button>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-meta">
+          <span id="mod-progress">0 / 7 módulos</span>
+          <span id="quiz-progress">0 / 21 quiz</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <ul class="nav-list" id="nav-list">
+        <li><button class="nav-btn active" data-target="m1"><span class="nav-num">1</span><span>Os 4 Modos de Falha &amp; Roteador</span></button></li>
+        <li><button class="nav-btn" data-target="m2"><span class="nav-num">2</span><span>Projetos Novos: Ideia ao PR</span></button></li>
+        <li><button class="nav-btn" data-target="m3"><span class="nav-num">3</span><span>Projetos Existentes: Saúde &amp; Bugs</span></button></li>
+        <li><button class="nav-btn" data-target="m4"><span class="nav-num">4</span><span>Higiene de Contexto &amp; Fases</span></button></li>
+        <li><button class="nav-btn" data-target="m5"><span class="nav-num">5</span><span>Domínio, TDD &amp; Utilitárias</span></button></li>
+        <li><button class="nav-btn" data-target="m6"><span class="nav-num">6</span><span>Orquestração com Sandcastle</span></button></li>
+        <li><button class="nav-btn" data-target="m7"><span class="nav-num">7</span><span>TS-Reset &amp; Glossário AI Coding</span></button></li>
+      </ul>
+
+      <div class="sidebar-actions">
+        <button class="icon-btn" onclick="window.print()">🖨 Imprimir</button>
+        <button class="icon-btn" id="reset-progress">↺ Zerar progresso</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- ==================== MÓDULO 1 ==================== -->
+      <section class="module active" id="m1">
+        <p class="module-kicker">Módulo 1 de 7 · Fundamentos</p>
+        <h2 class="module-title">Os 4 Modos de Falha e o Mapa Geral</h2>
+        <p class="module-lead">Por que 27 skills existem, o papel dos 4 repositórios instalados e como escolher a ferramenta certa em 5 segundos.</p>
+
+        <div class="callout">
+          <p><strong>Premissa central:</strong> programar com IA sem disciplina ("vibe coding") falha sempre pelos mesmos 4 motivos. As skills do Matt são pequenas, componíveis e funcionam em qualquer harness (Claude Code, Codex, Gemini CLI e Antigravity) sem tirar o controle de você.</p>
+        </div>
+
+        <h3>Os 4 repositórios que você instalou</h3>
+        <table>
+          <thead>
+            <tr><th>Repositório</th><th>Função principal</th><th>Onde brilha</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>mattpocock/skills</code></td><td>27 skills de engenharia e produtividade (<code>engineering</code> + <code>productivity</code>).</td><td><strong>Uso diário</strong> em projetos Python, TS, legados e novos.</td></tr>
+            <tr><td><code>mattpocock/sandcastle</code></td><td>Biblioteca TypeScript para rodar agentes em sandboxes isolados (<code>sandcastle.run()</code>).</td><td>Agentes autônomos em paralelo, pipelines de review e tarefas AFK.</td></tr>
+            <tr><td><code>mattpocock/ts-reset</code></td><td>"CSS reset" para tipos nativos do TypeScript (<code>JSON.parse</code>, <code>.filter(Boolean)</code>).</td><td>Qualquer projeto TypeScript para eliminar <code>any</code> silencioso.</td></tr>
+            <tr><td><code>mattpocock/dictionary-of-ai-coding</code></td><td>Glossário de AI coding em linguagem direta (<em>smart zone</em>, <em>context rot</em>, <em>harness</em>).</td><td>Consulta rápida e vocabulário compartilhado.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Os 4 modos de falha de agentes de IA</h3>
+        <table>
+          <thead>
+            <tr><th>Modo de falha</th><th>O que acontece na prática</th><th>Antídoto no kit</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>#1 Desalinhamento</strong></td><td>O agente constrói rápido — mas não era o que você queria.</td><td><code>/grill-with-docs</code> (em repo) ou <code>/grill-me</code> (fora de repo).</td></tr>
+            <tr><td><strong>#2 Verbosidade</strong></td><td>O agente inventa nomes diferentes a cada arquivo e gasta tokens explicando o óbvio.</td><td><code>GLOSSARY.md</code> + ADRs via <code>/domain-modeling</code>.</td></tr>
+            <tr><td><strong>#3 Código quebrado</strong></td><td>Sem feedback loop rápido, o agente "chuta" correções no escuro.</td><td><code>/tdd</code> e <code>/diagnosing-bugs</code> (falha reproduzível primeiro).</td></tr>
+            <tr><td><strong>#4 Bola de lama</strong></td><td>A velocidade da IA acelera a entropia até ficar caro mudar qualquer linha.</td><td><code>/improve-codebase-architecture</code> (módulos profundos).</td></tr>
+          </tbody>
+        </table>
+
+        <div class="router-box">
+          <h4>🧭 Simulador Interativo: Qual Skill Chamar Agora?</h4>
+          <div class="router-pills" id="router-pills">
+            <button class="pill active" data-key="new-feature">Feature nova em um repo</button>
+            <button class="pill" data-key="legacy-mess">Projeto existente bagunçado</button>
+            <button class="pill" data-key="hard-bug">Bug intermitente / regressão</button>
+            <button class="pill" data-key="huge-fog">Projeto gigante e nebuloso</button>
+            <button class="pill" data-key="review-pr">Revisar branch ou PR</button>
+            <button class="pill" data-key="human-wall">Passo manual (API key / painel)</button>
+            <button class="pill" data-key="no-repo">Ideia / plano fora de repo</button>
+          </div>
+          <div class="router-result" id="router-result"></div>
+        </div>
+
+        <div class="quiz-section" data-module="m1"></div>
+        <div class="module-footer">
+          <button class="btn-secondary" data-complete="m1">✓ Marcar Módulo 1 como concluído</button>
+          <button class="btn-primary" data-goto="m2">Próximo: Módulo 2 →</button>
+        </div>
+      </section>
+
+      <!-- ==================== MÓDULO 2 ==================== -->
+      <section class="module" id="m2">
+        <p class="module-kicker">Módulo 2 de 7 · Projetos Novos &amp; Features</p>
+        <h2 class="module-title">O Fluxo Principal: da Ideia ao PR</h2>
+        <p class="module-lead">O pipeline padrão para sair de uma ideia vaga até código testado, revisado e pronto para merge sem perder o fio da meada.</p>
+
+        <h3>Pré-condição (1× por repositório)</h3>
+        <p>Rode <code>/setup-matt-pocock-skills</code> uma única vez em cada projeto. Ele pergunta qual issue tracker você usa (GitHub Issues, arquivos locais em <code>.scratch/</code>, etc.), quais labels de triagem adota e onde salvar docs.</p>
+
+        <h3>O fluxo completo (<code>idea → ship</code>)</h3>
+        <div class="flow">
+          <span class="step">1. /grill-with-docs</span><span class="arrow">→</span>
+          <span class="step">2. (/prototype)</span><span class="arrow">→</span>
+          <span class="step">3. /to-spec</span><span class="arrow">→</span>
+          <span class="step">4. /to-tickets</span><span class="arrow">→</span>
+          <span class="step">5. /implement ou /implement-spec</span><span class="arrow">→</span>
+          <span class="step">6. /retro</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>Etapas 1 a 4 — Pensar e fatiar</h4>
+            <ul>
+              <li><code>/grill-with-docs</code>: entrevista em árvore de decisões + atualiza <code>GLOSSARY.md</code> e ADRs ao vivo.</li>
+              <li><code>/prototype</code> (opcional): se uma dúvida de UI ou estado não se resolve no papo, faça um protótipo descartável em outra branch (<code>prototype/&lt;nome&gt;</code>) e volte com o aprendizado via <code>/handoff</code>.</li>
+              <li><code>/to-spec</code>: sintetiza a conversa em uma especificação (sem nova entrevista).</li>
+              <li><code>/to-tickets</code>: quebra a spec em <em>tracer-bullet tickets</em> com dependências (<em>blocking edges</em>).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Etapas 5 e 6 — Construir e aprender</h4>
+            <ul>
+              <li><code>/implement</code>: executa 1 ticket por vez, rodando <code>/tdd</code> + <code>/code-review</code> antes do commit. <strong>Limpe o contexto entre tickets!</strong></li>
+              <li><code>/implement-spec</code>: lê todos os tickets como grafo de tarefas, dispara subagentes em paralelo na fronteira pronta e fecha com <code>/code-review</code> na branch de integração.</li>
+              <li><code>/pr</code>: acionada automaticamente ao abrir PR (resumo visual + evidência antes/depois + risco de merge).</li>
+              <li><code>/retro</code>: analisa a sessão e melhora o <strong>ambiente</strong> do agente (checks, docs, regras), não o código.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout blue">
+          <p><strong>Atalho para tarefas pequenas (1 sessão):</strong> se a mudança couber em uma única sessão após <code>/grill-with-docs</code>, pule <code>/to-spec</code> e <code>/to-tickets</code> e vá direto para <code>/implement</code> na mesma janela.</p>
+        </div>
+
+        <div class="quiz-section" data-module="m2"></div>
+        <div class="module-footer">
+          <button class="btn-secondary" data-goto="m1">← Módulo 1</button>
+          <button class="btn-secondary" data-complete="m2">✓ Concluir Módulo 2</button>
+          <button class="btn-primary" data-goto="m3">Próximo: Módulo 3 →</button>
+        </div>
+      </section>
+
+      <!-- ==================== MÓDULO 3 ==================== -->
+      <section class="module" id="m3">
+        <p class="module-kicker">Módulo 3 de 7 · Projetos Existentes</p>
+        <h2 class="module-title">Aplicando Hoje em Projetos Existentes</h2>
+        <p class="module-lead">Você não precisa começar um projeto do zero para colher resultado. Veja os 4 pontos de entrada para bases já em produção.</p>
+
+        <h3>1. Saúde arquitetural: <code>/improve-codebase-architecture</code></h3>
+        <p>Baseada em <em>A Philosophy of Software Design</em> (John Ousterhout), essa skill varre seu repositório procurando <strong>módulos rasos</strong> (muito boilerplate, pouca funcionalidade escondida) e propõe candidatos a <strong>módulos profundos (<em>deep modules</em>)</strong>: muita lógica encapsulada atrás de uma interface pequena e testável.</p>
+        <p>Ela entrega um <strong>relatório visual em HTML</strong> com os candidatos; você escolhe um e ela já entra em modo entrevista (<code>/grill-with-docs</code>) para planejar o refactor com segurança. Matt recomenda rodar a cada poucos dias.</p>
+
+        <h3>2. Bugs difíceis: <code>/diagnosing-bugs</code></h3>
+        <p>Para aquele bug intermitente ou regressão teimosa. O loop é travado fase a fase:</p>
+        <div class="flow">
+          <span class="step">Feedback loop vermelho</span><span class="arrow">→</span>
+          <span class="step">Minimizar</span><span class="arrow">→</span>
+          <span class="step">Formular hipótese</span><span class="arrow">→</span>
+          <span class="step">Instrumentar</span><span class="arrow">→</span>
+          <span class="step">Corrigir</span><span class="arrow">→</span>
+          <span class="step">Teste de regressão</span>
+        </div>
+        <p><strong>Regra de ouro:</strong> o agente é <em>proibido</em> de chutar teorias antes de ter um comando que falhe de forma reproduzível no bug atual. Depois do fix, rode <code>/retro</code> na mesma sessão para criar uma guarda que impeça a recorrência.</p>
+
+        <h3>3. Revisão em 2 eixos: <code>/code-review</code></h3>
+        <p>Dispara <strong>dois subagentes em paralelo</strong> sobre o diff desde um commit/branch:</p>
+        <ul>
+          <li><strong>Eixo Standards:</strong> confere se o código respeita os padrões documentados do repo e sinais de <em>code smells</em> (Martin Fowler).</li>
+          <li><strong>Eixo Spec:</strong> confere se o diff realmente cumpre o que a issue/spec pediu, sem requisitos esquecidos.</li>
+        </ul>
+        <p>Separar os dois em subagentes impede que um eixo contamine o foco do outro.</p>
+
+        <h3>4. Triagem (<code>/triage</code>) vs. Grande Escopo (<code>/wayfinder</code>)</h3>
+        <ul>
+          <li><strong><code>/triage</code>:</strong> apenas para issues e PRs <em>externos</em> (relatos de bugs ou pedidos que chegaram crus). <strong>Nunca</strong> passe tickets criados por <code>/to-tickets</code> no <code>/triage</code> — eles já nascem prontos para agente.</li>
+          <li><strong><code>/wayfinder</code>:</strong> para iniciativas gigantes e nebulosas que não cabem em uma sessão. Em vez de gerar código, ele cria um mapa de <em>decision tickets</em> para resolver incertezas uma a uma; quando a névoa dissipa, entrega para <code>/to-spec</code>.</li>
+        </ul>
+
+        <div class="quiz-section" data-module="m3"></div>
+        <div class="module-footer">
+          <button class="btn-secondary" data-goto="m2">← Módulo 2</button>
+          <button class="btn-secondary" data-complete="m3">✓ Concluir Módulo 3</button>
+          <button class="btn-primary" data-goto="m4">Próximo: Módulo 4 →</button>
+        </div>
+      </section>
+
+      <!-- ==================== MÓDULO 4 ==================== -->
+      <section class="module" id="m4">
+        <p class="module-kicker">Módulo 4 de 7 · Performance do Agente</p>
+        <h2 class="module-title">Higiene de Contexto e Limites de Fase</h2>
+        <p class="module-lead">Por que o agente fica "burro" no meio da tarde — e as 5 decisões possíveis toda vez que você termina uma etapa.</p>
+
+        <h3>A <em>Smart Zone</em> (~150k tokens)</h3>
+        <p>No <a href="https://www.aihero.dev/ai-coding-dictionary/smart-zone" target="_blank" rel="noopener">AI Coding Dictionary</a>, Matt chama de <strong>smart zone</strong> a faixa de contexto em que modelos de ponta ainda raciocinam com precisão. Conforme a conversa acumula logs gigantes, tentativas falhas e arquivos irrelevantes, ocorre <strong>attention degradation</strong>: o modelo começa a ignorar instruções antigas e alucinar detalhes.</p>
+
+        <div class="callout">
+          <p><strong>Regra prática do fluxo principal:</strong> mantenha <code>/grill-with-docs → /to-spec → /to-tickets</code> em <strong>uma janela contínua</strong> (para não perder raciocínio). Depois disso, cada <code>/implement</code> começa com janela limpa (<code>/clear</code>), pois o ticket já é autossuficiente.</p>
+        </div>
+
+        <h3>As 5 opções em uma fronteira de fase</h3>
+        <table>
+          <thead>
+            <tr><th>Opção</th><th>Quando usar</th><th>Armadilha comum</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Continue</strong></td><td>Você ainda está confortável dentro da <em>smart zone</em> e o contexto atual é útil para o próximo passo.</td><td>Ignorar que o contexto já está poluído com tentativas erradas.</td></tr>
+            <tr><td><code>/clear</code></td><td>Nada do histórico atual importa para a próxima tarefa (ex.: entre dois tickets independentes).</td><td>Dar <code>/clear</code> antes de salvar a spec/tickets ou antes do <code>/retro</code>.</td></tr>
+            <tr><td><code>/handoff</code></td><td>Portabilidade real: trocar de harness (Claude → Codex), trocar de pasta, passar para um colega ou abrir um desvio de <code>/prototype</code>.</td><td>Usar <code>/handoff</code> quando um simples <code>/compact</code> ou <code>/clear</code> bastava.</td></tr>
+            <tr><td><strong>Subagent</strong></td><td>Delegar leitura pesada ou busca isolada (ex.: <code>/research</code> ou checar fatos durante <code>/grill-with-docs</code>) sem sujar a janela principal.</td><td>Esquecer de pedir retorno resumido e conciso.</td></tr>
+            <tr><td><code>/compact</code></td><td>A sessão chegou perto do limite da <em>smart zone</em> no meio de uma fase longa e você precisa continuar dali.</td><td>Compactar tarde demais, quando a degradação já aconteceu.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="quiz-section" data-module="m4"></div>
+        <div class="module-footer">
+          <button class="btn-secondary" data-goto="m3">← Módulo 3</button>
+          <button class="btn-secondary" data-complete="m4">✓ Concluir Módulo 4</button>
+          <button class="btn-primary" data-goto="m5">Próximo: Módulo 5 →</button>
+        </div>
+      </section>
+
+      <!-- ==================== MÓDULO 5 ==================== -->
+      <section class="module" id="m5">
+        <p class="module-kicker">Módulo 5 de 7 · Disciplina Diária</p>
+        <h2 class="module-title">Domínio, TDD e Skills Utilitárias</h2>
+        <p class="module-lead">As ferramentas silenciosas que elevam a qualidade do código e economizam horas em tarefas periféricas.</p>
+
+        <h3>1. Linguagem de Domínio (<code>GLOSSARY.md</code> + ADRs)</h3>
+        <ul>
+          <li><code>GLOSSARY.md</code> define <strong>apenas termos do negócio</strong> (nunca detalhes de banco, framework ou implementação). Um termo preciso substitui parágrafos inteiros — menos tokens pensados, nomes mais consistentes em código e pastas.</li>
+          <li><strong>ADRs (<code>docs/adr/0001-...md</code>)</strong> são usados com parcimônia — apenas quando uma decisão é ao mesmo tempo: <strong>(1) difícil de reverter</strong>, <strong>(2) surpreendente sem contexto</strong> e <strong>(3) fruto de um trade-off real</strong>.</li>
+        </ul>
+
+        <h3>2. TDD em fatias verticais (<code>/tdd</code>)</h3>
+        <p>Em vez de escrever 15 testes de uma vez ou implementar tudo sem testes, o agente trabalha em <strong>uma fatia vertical por vez</strong>: 1 teste falhando (<em>red</em>) → implementação mínima que faz passar (<em>green</em>) → limpeza estrutural (<em>refactor</em>). Isso cria um sinal objetivo e contínuo contra alucinações.</p>
+
+        <h3>3. Skills utilitárias que valem ouro no dia a dia</h3>
+        <table>
+          <thead>
+            <tr><th>Skill</th><th>Quando salva seu dia</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/research</code></td><td>Pesquisa profunda em fontes primárias rodando em background; devolve um Markdown citado no repo para alimentar <code>/grill-with-docs</code>.</td></tr>
+            <tr><td><code>/wizard</code></td><td>Gera um script bash interativo para passos que <em>só um humano</em> consegue fazer (clicar em dashboard de terceiros, criar segredos, preencher <code>.env</code>).</td></tr>
+            <tr><td><code>/to-questionnaire</code></td><td>Quando a informação que falta está na cabeça de <em>outra pessoa</em> (cliente, sócio, usuário), cria um questionário cirúrgico para enviar.</td></tr>
+            <tr><td><code>/wait-what</code></td><td>Use no meio de qualquer conversa quando o agente falou complicado demais: ele reexplica em português/inglês simples usando o <code>GLOSSARY.md</code>.</td></tr>
+            <tr><td><code>/writing-for-agents</code></td><td>Guia para escrever <code>CLAUDE.md</code>, <code>AGENTS.md</code> e suas próprias skills sem encher o prompt de ruído.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="quiz-section" data-module="m5"></div>
+        <div class="module-footer">
+          <button class="btn-secondary" data-goto="m4">← Módulo 4</button>
+          <button class="btn-secondary" data-complete="m5">✓ Concluir Módulo 5</button>
+          <button class="btn-primary" data-goto="m6">Próximo: Módulo 6 →</button>
+        </div>
+      </section>
+
+      <!-- ==================== MÓDULO 6 ==================== -->
+      <section class="module" id="m6">
+        <p class="module-kicker">Módulo 6 de 7 · Fase 2: Automação</p>
+        <h2 class="module-title">Orquestração de Agentes com Sandcastle</h2>
+        <p class="module-lead">Como rodar agentes autônomos (AFK) com segurança usando sandboxes isolados e estratégias de branch em TypeScript.</p>
+
+        <h3>O que o <code>mattpocock/sandcastle</code> resolve?</h3>
+        <p>Quando você quer deixar agentes trabalhando sozinhos (refatorações grandes, vários tickets em paralelo, pipelines de revisão), dar acesso irrestrito à sua máquina é arriscado. O <strong>Sandcastle</strong> empacota isso em uma única chamada TypeScript:</p>
+
+<pre><code>// Ideia central do Sandcastle:
+// 1. Dispara o agente dentro de um sandbox isolado via sandcastle.run()
+// 2. Isola as alterações em uma estratégia de branch configurável
+// 3. Devolve/mescla os commits da branch com segurança</code></pre>
+
+        <h3>Provedores de Sandbox suportados</h3>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Locais / Nativos (custo zero)</h4>
+            <ul>
+              <li><strong>Bubblewrap:</strong> sandbox nativo de processo no Linux e WSL2.</li>
+              <li><strong>Seatbelt:</strong> sandbox nativo do macOS.</li>
+              <li><strong>Docker / Podman:</strong> isolamento baseado em imagem/container.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Cloud (escala e paralelismo)</h4>
+            <ul>
+              <li><strong>Daytona</strong>, <strong>E2B</strong>, <strong>Fly.io Sprites</strong>, <strong>Modal</strong> e <strong>Vercel</strong>.</li>
+              <li>Arquitetura extensível: você pode escrever seu próprio provedor.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3><code>/implement-spec</code> vs. <code>sandcastle</code></h3>
+        <ul>
+          <li>Use <strong><code>/implement-spec</code></strong> quando você está sentado no terminal/IDE orquestrando os tickets de uma spec dentro da sua sessão atual.</li>
+          <li>Use <strong><code>sandcastle</code></strong> quando quiser <strong>programar</strong> um pipeline repetível em TypeScript — por exemplo, rodar 5 agentes AFK em containers isolados, aplicar hooks de validação, capturar <em>structured output</em> e revisar logs de execução (<code>docs/guide/run-logs.md</code>).</li>
+        </ul>
+
+        <div class="callout blue">
+          <p><strong>Onde explorar na sua máquina:</strong> o repo já está clonado e com dependências instaladas em <code>/home/antigravity/mattpocock/sandcastle</code> (e clonado em <code>E:\Projetos\mattpocock\sandcastle</code>). Comece lendo <code>docs/guide/getting-started.md</code> e <code>docs/guide/core-concepts.md</code>.</p>
+        </div>
+
+        <div class="quiz-section" data-module="m6"></div>
+        <div class="module-footer">
+          <button class="btn-secondary" data-goto="m5">← Módulo 5</button>
+          <button class="btn-secondary" data-complete="m6">✓ Concluir Módulo 6</button>
+          <button class="btn-primary" data-goto="m7">Próximo: Módulo 7 →</button>
+        </div>
+      </section>
+
+      <!-- ==================== MÓDULO 7 ==================== -->
+      <section class="module" id="m7">
+        <p class="module-kicker">Módulo 7 de 7 · Fase 2: TypeScript &amp; Vocabulário</p>
+        <h2 class="module-title">TS-Reset e Glossário Essencial de AI Coding</h2>
+        <p class="module-lead">Eliminando armadilhas silenciosas de tipo no TypeScript e consolidando os termos-chave do <code>dictionary-of-ai-coding</code>.</p>
+
+        <h3>1. O que o <code>@total-typescript/ts-reset</code> faz</h3>
+        <p>Assim como um <em>CSS reset</em> corrige inconsistências padrão dos navegadores, o <code>ts-reset</code> corrige tipagens nativas problemáticas da biblioteca padrão do TypeScript — <strong>sem adicionar nenhum código em runtime</strong>:</p>
+
+<pre><code>// 1. Instale no projeto TypeScript:
+// npm i -D @total-typescript/ts-reset
+
+// 2. Crie um arquivo reset.d.ts no src/:
+import "@total-typescript/ts-reset";
+
+// Efeitos imediatos:
+const data = JSON.parse('{"a": 1}');      // unknown (em vez de any!)
+const res  = await fetch("/api").then(r => r.json()); // unknown (em vez de any!)
+const nums = [1, 2, undefined].filter(Boolean);       // number[] (sem undefined!)
+const arr  = ["a", "b"] as const;
+arr.includes(someString);                 // funciona sem brigar com readonly!</code></pre>
+
+        <div class="callout">
+          <p><strong>Cuidado em projetos TS existentes:</strong> como <code>JSON.parse</code> e <code>fetch().json()</code> passam a retornar <code>unknown</code>, o compilador vai apontar todos os lugares onde seu código confiava em <code>any</code> sem validar. Em projetos novos, adote no dia 1; em legados, você pode importar regras específicas (ex.: só <code>@total-typescript/ts-reset/filter-boolean</code>) gradualmente.</p>
+        </div>
+
+        <h3>2. Mini-Glossário Pesquisável (<code>dictionary-of-ai-coding</code>)</h3>
+        <input type="search" class="search-input" id="gloss-search" placeholder="Filtrar termos (ex: smart zone, harness, sandbox, sycophancy, parametric)..." />
+        <div id="gloss-list"></div>
+
+        <div class="quiz-section" data-module="m7"></div>
+        <div class="module-footer">
+          <button class="btn-secondary" data-goto="m6">← Módulo 6</button>
+          <button class="btn-primary" data-complete="m7">🎓 Concluir Curso (Módulo 7)</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ===== Interactive Skill Router =====
+    const routerData = {
+      "new-feature": {
+        cmd: "/grill-with-docs → /to-spec → /to-tickets → /implement → /retro",
+        why: "Você está em um repositório e quer construir algo novo. Comece por /grill-with-docs para eliminar ambiguidades e registrar termos em GLOSSARY.md. Se couber em 1 sessão, vá direto para /implement após a entrevista."
+      },
+      "legacy-mess": {
+        cmd: "/improve-codebase-architecture",
+        why: "Faz uma varredura no projeto existente procurando oportunidades de módulos mais profundos (deep modules), gera um relatório HTML visual e entrevista você sobre o candidato escolhido."
+      },
+      "hard-bug": {
+        cmd: "/diagnosing-bugs → (após o fix) /retro",
+        why: "Trava o agente em um loop disciplinado: primeiro cria um comando que reproduz o bug (vermelho), depois minimiza, testa hipóteses, corrige e adiciona teste de regressão."
+      },
+      "huge-fog": {
+        cmd: "/wayfinder → /to-spec → /to-tickets → /implement-spec",
+        why: "Quando o esforço é grande demais para uma sessão e cheio de incógnitas, /wayfinder mapeia decision tickets até clarear o caminho, e só então entra no fluxo principal em /to-spec."
+      },
+      "review-pr": {
+        cmd: "/code-review",
+        why: "Dispara dois subagentes em paralelo: um verifica Standards (padrões do repo e code smells) e outro verifica Spec (se o diff cumpre o combinado)."
+      },
+      "human-wall": {
+        cmd: "/wizard",
+        why: "Gera um script bash interativo que abre URLs, coleta valores e grava em .env ou GitHub Secrets — ideal para o que só um humano consegue fazer."
+      },
+      "no-repo": {
+        cmd: "/grill-me",
+        why: "Mesmo motor de entrevista implacável em árvore de decisões, mas stateless (não cria GLOSSARY.md nem ADRs). Perfeito para planos, textos ou decisões sem repositório."
+      }
+    };
+
+    const routerResult = document.getElementById("router-result");
+    function renderRouter(key) {
+      const item = routerData[key];
+      routerResult.innerHTML = `<p style="margin:0 0 0.4rem"><strong>Fluxo recomendado:</strong> <code>${item.cmd}</code></p><p style="margin:0;color:var(--muted)">${item.why}</p>`;
+    }
+    document.querySelectorAll("#router-pills .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#router-pills .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderRouter(btn.dataset.key);
+      });
+    });
+    renderRouter("new-feature");
+
+    // ===== Glossário Pesquisável =====
+    const glossary = [
+      { term: "Harness", def: "O aplicativo que envolve o modelo e fornece ferramentas, filesystem, permissões e ciclo de sessão (ex.: Claude Code, Codex CLI, Gemini CLI, Antigravity)." },
+      { term: "Smart zone", def: "A faixa da janela de contexto (~150k tokens em modelos de ponta) onde o modelo ainda raciocina com alta precisão antes de começar a degradar." },
+      { term: "Attention degradation", def: "Queda gradual na qualidade do raciocínio conforme o contexto cresce e acumula ruído, logs extensos ou caminhos descartados." },
+      { term: "Parametric knowledge", def: "Conhecimento congelado nos pesos do modelo durante o treinamento — limitado pela data de corte e sujeito a alucinação." },
+      { term: "Contextual knowledge", def: "Fatos reais colocados na janela de contexto via leitura de arquivos, docs, GLOSSARY.md ou busca em fontes primárias." },
+      { term: "Sycophancy", def: "Tendência do modelo a concordar com o usuário mesmo quando a premissa está errada; /grilling combate isso forçando perguntas difíceis." },
+      { term: "Sandbox", def: "Ambiente isolado (Bubblewrap, Docker, E2B, etc.) onde um agente pode executar comandos sem risco de danificar a máquina host." },
+      { term: "Deep module", def: "Conceito de John Ousterhout: módulo com interface pequena e simples que esconde grande complexidade e lógica útil por dentro." },
+      { term: "Prefix cache", def: "Cache dos tokens iniciais repetidos entre turnos (system prompt, arquivos já lidos), que reduz custo e latência quando o prefixo não muda." }
+    ];
+
+    const glossList = document.getElementById("gloss-list");
+    const glossSearch = document.getElementById("gloss-search");
+    function renderGlossary(q = "") {
+      const term = q.trim().toLowerCase();
+      const filtered = glossary.filter(g => g.term.toLowerCase().includes(term) || g.def.toLowerCase().includes(term));
+      glossList.innerHTML = filtered.map(g => `<div class="gloss-item"><strong>${g.term}</strong><p style="margin:0.25rem 0 0">${g.def}</p></div>`).join("") || `<p style="color:var(--muted)">Nenhum termo encontrado.</p>`;
+    }
+    glossSearch.addEventListener("input", e => renderGlossary(e.target.value));
+    renderGlossary();
+
+    // ===== Quizzes (21 questions: 3 per module, balanced options, varied correct positions) =====
+    const quizzes = {
+      m1: [
+        {
+          q: "Qual modo de falha o arquivo GLOSSARY.md ataca diretamente?",
+          opts: [
+            "Desalinhamento grave sobre prazos de entrega",
+            "Verbosidade e inconsistência de termos técnicos",
+            "Lentidão extrema nos testes de integração",
+            "Falta de permissões no servidor remoto"
+          ],
+          ans: 1,
+          exp: "GLOSSARY.md cria uma linguagem ubíqua compartilhada, reduzindo verbosidade, tokens gastos e nomes inconsistentes."
+        },
+        {
+          q: "Qual repositório do Matt você deve abrir hoje mesmo para melhorar qualquer projeto Python ou TS?",
+          opts: [
+            "mattpocock/ts-reset para corrigir tipos globais",
+            "mattpocock/sandcastle para criar containers remotos",
+            "mattpocock/skills com fluxos de engenharia",
+            "mattpocock/dictionary-of-ai-coding para rodar scripts"
+          ],
+          ans: 2,
+          exp: "mattpocock/skills é agnóstico de linguagem e traz retorno imediato em projetos existentes e novos."
+        },
+        {
+          q: "Qual a diferença prática entre /grill-me e /grill-with-docs?",
+          opts: [
+            "/grill-with-docs funciona em repo e grava docs",
+            "/grill-me cria ADRs e glossário automaticamente",
+            "/grill-with-docs pula perguntas e gera código",
+            "/grill-me exige issue tracker configurado antes"
+          ],
+          ans: 0,
+          exp: "Ambas usam /grilling, mas /grill-with-docs é stateful e atualiza GLOSSARY.md e ADRs no repositório."
+        }
+      ],
+      m2: [
+        {
+          q: "O que deve ser rodado uma vez por repositório antes de usar o fluxo completo de engenharia?",
+          opts: [
+            "/implement-spec para criar branch de integração",
+            "/retro para limpar arquivos de configuração",
+            "/setup-matt-pocock-skills para configurar tracker e docs",
+            "/to-tickets para gerar tarefas iniciais"
+          ],
+          ans: 2,
+          exp: "/setup-matt-pocock-skills configura issue tracker, labels de triagem e layout de documentação do repositório."
+        },
+        {
+          q: "O que /retro analisa e sugere modificar ao final de uma sessão?",
+          opts: [
+            "O ambiente do agente e checks",
+            "As regras de negócio do cliente",
+            "O histórico antigo de commits públicos",
+            "A versão do sistema operacional local"
+          ],
+          ans: 0,
+          exp: "/retro melhora o ambiente do agente (checks automáticos, padrões de código, docs de navegação), não o código da feature."
+        },
+        {
+          q: "Quando vale escolher /implement-spec em vez de rodar /implement manualmente por ticket?",
+          opts: [
+            "Quando o projeto ainda não tem spec",
+            "Quando você quer paralelizar tickets automaticamente",
+            "Quando há apenas uma linha alterada",
+            "Quando você quer pular testes automatizados"
+          ],
+          ans: 1,
+          exp: "/implement-spec lê os tickets como grafo de tarefas, roda subagentes na fronteira pronta em paralelo e revisa a branch de integração."
+        }
+      ],
+      m3: [
+        {
+          q: "O que /diagnosing-bugs exige antes de o agente propor qualquer teoria de correção?",
+          opts: [
+            "Um novo documento completo de arquitetura",
+            "Um comando que reproduza a falha",
+            "Uma revisão manual de cada PR",
+            "Um protótipo visual em outra branch"
+          ],
+          ans: 1,
+          exp: "Sem um feedback loop apertado (um comando que fica vermelho nesse bug), o agente só estaria chutando no escuro."
+        },
+        {
+          q: "Quais são os dois eixos paralelos analisados pela skill /code-review?",
+          opts: [
+            "Velocidade de build e custo financeiro",
+            "Design visual e acessibilidade em mobile",
+            "Standards do repo e aderência à Spec",
+            "Cobertura de banco e tempo de rede"
+          ],
+          ans: 2,
+          exp: "/code-review dispara dois subagentes separados: Standards (padrões + Fowler smells) e Spec (fidelidade ao que foi pedido)."
+        },
+        {
+          q: "Por que você NÃO deve rodar /triage nos tickets produzidos por /to-tickets?",
+          opts: [
+            "Porque /triage apaga tickets sem labels",
+            "Porque /to-tickets já cria tickets prontos",
+            "Porque /triage só roda em TypeScript",
+            "Porque /to-tickets bloqueia o GitHub CLI"
+          ],
+          ans: 1,
+          exp: "/triage é só para issues cruas que chegaram de fora; tickets de /to-tickets já nascem prontos para o agente implementar."
+        }
+      ],
+      m4: [
+        {
+          q: "Qual é a higiene de contexto recomendada durante o fluxo principal?",
+          opts: [
+            "Manter grill até tickets, limpar depois",
+            "Dar /clear entre cada pergunta feita",
+            "Nunca limpar o contexto em semanas",
+            "Rodar /retro só depois de limpar"
+          ],
+          ans: 0,
+          exp: "Mantenha grill → to-spec → to-tickets na mesma janela; depois limpe o contexto (/clear) entre cada /implement."
+        },
+        {
+          q: "Qual opção de fronteira de fase existe especificamente para portabilidade (trocar de harness, pasta ou colega)?",
+          opts: [
+            "Usar Continue sem alterar a janela",
+            "Usar /clear apagando todo o histórico",
+            "Usar /compact comprimindo a sessão atual",
+            "Usar /handoff gerando um arquivo portátil"
+          ],
+          ans: 3,
+          exp: "/handoff grava um Markdown portátil — ideal para trocar de harness/diretório, passar a um colega ou desviar para /prototype."
+        },
+        {
+          q: "O que significa sair da smart zone em uma sessão longa com agente?",
+          opts: [
+            "O modelo acelera e gasta menos",
+            "O modelo degrada atenção e erra",
+            "O terminal fecha todas as abas",
+            "O repositório perde a branch principal"
+          ],
+          ans: 1,
+          exp: "Acima da smart zone (~150k tokens), ocorre attention degradation e o modelo passa a ignorar restrições e cometer erros bobos."
+        }
+      ],
+      m5: [
+        {
+          q: "Quais 3 critérios justificam criar um ADR em docs/adr/?",
+          opts: [
+            "Rápido de mudar, óbvio, sem alternativas",
+            "Difícil de reverter, surpreendente, trade-off real",
+            "Qualquer biblioteca nova instalada via npm",
+            "Toda função pública com cinco linhas"
+          ],
+          ans: 1,
+          exp: "ADRs são raros por design: só entram decisões difíceis de reverter, surpreendentes sem contexto e fruto de trade-off real."
+        },
+        {
+          q: "O que NUNCA deve entrar no GLOSSARY.md segundo /domain-modeling?",
+          opts: [
+            "Definições curtas de termos do negócio",
+            "Detalhes de implementação, specs e rascunhos",
+            "Resolução de palavras ambíguas do domínio",
+            "Nomes canônicos adotados pela equipe inteira"
+          ],
+          ans: 1,
+          exp: "GLOSSARY.md é estritamente vocabulário de domínio — totalmente livre de detalhes de implementação ou rascunhos de spec."
+        },
+        {
+          q: "Qual skill gera um script bash interativo para passos que só um humano consegue executar?",
+          opts: [
+            "/wait-what para esclarecer explicações muito confusas",
+            "/research para ler documentações em background",
+            "/wizard para guiar etapas manuais humanas",
+            "/to-questionnaire para entrevistar clientes externos"
+          ],
+          ans: 2,
+          exp: "/wizard transforma passos manuais recorrentes (chaves, dashboards, segredos) em um script interativo guiado."
+        }
+      ],
+      m6: [
+        {
+          q: "Qual é o fluxo em 3 passos da biblioteca mattpocock/sandcastle?",
+          opts: [
+            "Escrever CSS, compilar bundle, subir CDN",
+            "Rodar agente isolado, isolar branch, mesclar",
+            "Criar glossário, abrir issue, fechar PR",
+            "Limpar cache, formatar código, rodar lint"
+          ],
+          ans: 1,
+          exp: "Sandcastle invoca o agente em sandbox via sandcastle.run(), isola o trabalho em branch configurável e mescla os commits."
+        },
+        {
+          q: "Qual provedor nativo o Sandcastle usa para sandboxing de processos no Linux/WSL2?",
+          opts: [
+            "Bubblewrap usando isolamento nativo de processos",
+            "PowerShell usando execução livre no host",
+            "Webpack usando empacotamento estático de módulos",
+            "SQLite usando transações em arquivo local"
+          ],
+          ans: 0,
+          exp: "Sandcastle usa Bubblewrap nativo em Linux/WSL2 e Seatbelt no macOS, além de Docker/Podman e provedores cloud."
+        },
+        {
+          q: "Quando faz mais sentido usar Sandcastle em vez de apenas /implement-spec?",
+          opts: [
+            "Quando você quer editar um README",
+            "Quando você quer programar pipelines AFK",
+            "Quando você quer fazer uma entrevista",
+            "Quando você quer revisar um termo"
+          ],
+          ans: 1,
+          exp: "Sandcastle é ideal para orquestração programática em TypeScript: agentes AFK em paralelo, hooks e pipelines de review isolados."
+        }
+      ],
+      m7: [
+        {
+          q: "Qual é a principal mudança que o ts-reset faz em JSON.parse e fetch().json()?",
+          opts: [
+            "Passam a retornar unknown em vez de any",
+            "Passam a validar schemas em tempo real",
+            "Passam a lançar erro em qualquer JSON",
+            "Passam a converter tudo em string pura"
+          ],
+          ans: 0,
+          exp: "Sem runtime overhead, ts-reset troca o perigoso any por unknown, forçando você (e o agente!) a validar ou estreitar o tipo."
+        },
+        {
+          q: "Como o ts-reset melhora [1, 2, undefined].filter(Boolean)?",
+          opts: [
+            "Remove zeros e mantém todos undefined",
+            "Retorna number[] removendo tipos falsy corretamente",
+            "Converte o array inteiro para string[]",
+            "Exige escrever um cast manual any"
+          ],
+          ans: 1,
+          exp: "O TypeScript padrão mantém undefined no tipo após .filter(Boolean); ts-reset ajusta a tipagem para retornar number[] limpo."
+        },
+        {
+          q: "No AI Coding Dictionary, o que é o 'harness'?",
+          opts: [
+            "O conjunto de pesos treinados do modelo",
+            "O aplicativo que envolve o modelo com ferramentas",
+            "O servidor DNS que roteia requisições HTTP",
+            "A linguagem usada para escrever testes unitários"
+          ],
+          ans: 1,
+          exp: "O harness (Claude Code, Codex, Gemini CLI, Antigravity) é a camada ao redor do modelo que fornece tools, filesystem, permissões e sessão."
+        }
+      ]
+    };
+
+    // ===== State & LocalStorage =====
+    const STORE_KEY = "curso_matt_pocock_v1";
+    let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{"completed":{},"answers":{},"theme":"light"}');
+
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const doneCount = Object.values(state.completed).filter(Boolean).length;
+      const rightCount = Object.values(state.answers).filter(a => a && a.correct).length;
+      document.getElementById("mod-progress").textContent = `${doneCount} / 7 módulos`;
+      document.getElementById("quiz-progress").textContent = `${rightCount} / 21 quiz`;
+      const pct = Math.round(((doneCount / 7) * 0.5 + (rightCount / 21) * 0.5) * 100);
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const id = btn.dataset.target;
+        btn.classList.toggle("done", !!state.completed[id]);
+      });
+      document.querySelectorAll("[data-complete]").forEach(btn => {
+        const id = btn.dataset.complete;
+        if (state.completed[id]) {
+          btn.textContent = "✓ Módulo concluído";
+        }
+      });
+    }
+
+    // ===== Render Quizzes =====
+    Object.entries(quizzes).forEach(([modId, items]) => {
+      const container = document.querySelector(`.quiz-section[data-module="${modId}"]`);
+      if (!container) return;
+      container.innerHTML = `<h3>Prática ativa — Módulo ${modId.slice(1)}</h3>` + items.map((item, idx) => {
+        const qKey = `${modId}_${idx}`;
+        const prev = state.answers[qKey];
+        const optsHtml = item.opts.map((opt, oi) => {
+          let cls = "opt-btn";
+          if (prev) {
+            if (oi === item.ans) cls += " correct";
+            else if (oi === prev.picked && !prev.correct) cls += " wrong";
+          }
+          return `<button class="${cls}" data-qkey="${qKey}" data-mod="${modId}" data-qi="${idx}" data-oi="${oi}" ${prev ? "disabled" : ""}>${opt}</button>`;
+        }).join("");
+        const fbCls = prev ? `fb show ${prev.correct ? "ok" : "err"}` : "fb";
+        const fbTxt = prev ? (prev.correct ? "Correto! " : "Quase! ") + item.exp : "";
+        return `<div class="question"><p class="q-prompt">${idx + 1}. ${item.q}</p><div class="options">${optsHtml}</div><div class="${fbCls}" id="fb_${qKey}">${fbTxt}</div></div>`;
+      }).join("");
+    });
+
+    document.addEventListener("click", e => {
+      const opt = e.target.closest(".opt-btn");
+      if (opt && !opt.disabled) {
+        const qKey = opt.dataset.qkey;
+        const mod = opt.dataset.mod;
+        const qi = Number(opt.dataset.qi);
+        const oi = Number(opt.dataset.oi);
+        const item = quizzes[mod][qi];
+        const isCorrect = oi === item.ans;
+        state.answers[qKey] = { picked: oi, correct: isCorrect };
+        const parent = opt.closest(".question");
+        parent.querySelectorAll(".opt-btn").forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === item.ans) b.classList.add("correct");
+          else if (bi === oi && !isCorrect) b.classList.add("wrong");
+        });
+        const fb = document.getElementById(`fb_${qKey}`);
+        fb.className = `fb show ${isCorrect ? "ok" : "err"}`;
+        fb.textContent = (isCorrect ? "Correto! " : "Quase! ") + item.exp;
+        saveState();
+        return;
+      }
+
+      const comp = e.target.closest("[data-complete]");
+      if (comp) {
+        const id = comp.dataset.complete;
+        state.completed[id] = true;
+        saveState();
+        return;
+      }
+
+      const go = e.target.closest("[data-goto]");
+      if (go) {
+        activateModule(go.dataset.goto);
+        return;
+      }
+    });
+
+    // ===== Navigation =====
+    const sidebar = document.getElementById("sidebar");
+    function activateModule(id) {
+      document.querySelectorAll(".module").forEach(m => m.classList.toggle("active", m.id === id));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.target === id));
+      sidebar.classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => activateModule(btn.dataset.target));
+    });
+
+    document.getElementById("menu-toggle").addEventListener("click", () => sidebar.classList.toggle("open"));
+
+    // ===== Theme =====
+    function applyTheme(t) {
+      document.documentElement.dataset.theme = t;
+      state.theme = t;
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    }
+    if (state.theme === "dark") document.documentElement.dataset.theme = "dark";
+    [document.getElementById("theme-toggle"), document.getElementById("theme-toggle-m")].forEach(b => {
+      b.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+    });
+
+    // ===== Reset =====
+    document.getElementById("reset-progress").addEventListener("click", () => {
+      state = { completed: {}, answers: {}, theme: state.theme };
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      location.reload();
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

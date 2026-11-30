@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mapa de Referência — Ecossistema Matt Pocock</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <main>
+    <header class="lesson-header">
+      <p class="kicker">Referência Rápida · Imprimível</p>
+      <h1>Mapa do Ecossistema Matt Pocock</h1>
+      <p class="subtitle">Os 4 repositórios instalados e quando chamar cada skill em projetos existentes e futuros.</p>
+    </header>
+
+    <h2>1. Os 4 Repositórios Instalados</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Repositório</th>
+          <th>O que resolve</th>
+          <th>Projetos existentes</th>
+          <th>Projetos futuros</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>mattpocock/skills</code></td>
+          <td>27 skills de engenharia e produtividade para qualquer agente (Claude, Codex, Gemini, Antigravity).</td>
+          <td><strong>Alto impacto imediato:</strong> auditoria, debugging, triagem, code review, specs.</td>
+          <td><strong>Fluxo padrão:</strong> da ideia ao PR sem vibe coding.</td>
+        </tr>
+        <tr>
+          <td><code>mattpocock/sandcastle</code></td>
+          <td>Biblioteca TS (<code>sandcastle.run()</code>) para rodar agentes em sandboxes isolados (Docker/Bubblewrap/Cloud) com branches.</td>
+          <td>Refatorações em lote, review pipelines e agentes AFK seguros.</td>
+          <td>Automação de múltiplos agentes em paralelo.</td>
+        </tr>
+        <tr>
+          <td><code>mattpocock/ts-reset</code></td>
+          <td>"CSS reset" para tipos padrão do TypeScript (<code>JSON.parse</code> → <code>unknown</code>, <code>.filter(Boolean)</code> limpo).</td>
+          <td>Adicionar em projetos TS existentes (com cuidado em erros novos de tipo).</td>
+          <td>Instalar no dia 1 de qualquer projeto TypeScript.</td>
+        </tr>
+        <tr>
+          <td><code>mattpocock/dictionary-of-ai-coding</code></td>
+          <td>Glossário direto de termos de AI coding (<em>smart zone</em>, <em>context rot</em>, <em>backpressure</em>).</td>
+          <td>Consulta rápida para alinhar conceitos.</td>
+          <td>Base de vocabulário para trabalhar com agentes.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Roteador de Skills (<code>/ask-matt</code>)</h2>
+
+    <h3>Pré-condição (1× por repositório)</h3>
+    <p>Rode <code>/setup-matt-pocock-skills</code> para configurar issue tracker, labels de triagem e pasta de docs.</p>
+
+    <h3>Fluxo Principal (<code>idea → ship</code> — Projetos Novos ou Features)</h3>
+    <div class="flow">
+      <span class="step">/grill-with-docs</span><span class="arrow">→</span>
+      <span class="step">(/prototype)</span><span class="arrow">→</span>
+      <span class="step">/to-spec</span><span class="arrow">→</span>
+      <span class="step">/to-tickets</span><span class="arrow">→</span>
+      <span class="step">/implement ou /implement-spec</span><span class="arrow">→</span>
+      <span class="step">/retro</span>
+    </div>
+    <p><em>Nota:</em> <code>/implement</code> e <code>/implement-spec</code> já acionam <code>/tdd</code>, <code>/code-review</code> e <code>/pr</code> por baixo dos panos.</p>
+
+    <h3>Entradas para Projetos Existentes (On-ramps &amp; Saúde)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Situação</th>
+          <th>Skill certa</th>
+          <th>O que entrega</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Codebase crescendo / virando "bola de lama"</td>
+          <td><code>/improve-codebase-architecture</code></td>
+          <td>Relatório HTML com oportunidades de módulos profundos (<em>deep modules</em>).</td>
+        </tr>
+        <tr>
+          <td>Bug difícil, intermitente ou regressão</td>
+          <td><code>/diagnosing-bugs</code></td>
+          <td>Loop disciplinado: feedback vermelho → hipótese → correção → teste de regressão.</td>
+        </tr>
+        <tr>
+          <td>Issues ou PRs externos acumulando</td>
+          <td><code>/triage</code></td>
+          <td>Categoriza, verifica e produz briefs prontos para agente.</td>
+        </tr>
+        <tr>
+          <td>Revisar um branch ou PR</td>
+          <td><code>/code-review</code></td>
+          <td>Revisão em 2 eixos paralelos: <strong>Standards</strong> + <strong>Spec</strong>.</td>
+        </tr>
+        <tr>
+          <td>Projeto/feature grande demais para 1 sessão</td>
+          <td><code>/wayfinder</code></td>
+          <td>Mapa de <em>decision tickets</em> até dissipar a névoa; depois entra em <code>/to-spec</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Standalone (a qualquer momento)</h3>
+    <p>
+      <code>/grill-me</code> (entrevista sem repo) ·
+      <code>/research</code> (pesquisa em fontes primárias em background) ·
+      <code>/to-questionnaire</code> (perguntas para outra pessoa) ·
+      <code>/wizard</code> (script interativo para passos manuais humanos) ·
+      <code>/wait-what</code> (re-explica algo que ficou confuso) ·
+      <code>/handoff</code> (passa o bastão para outro harness/pasta) ·
+      <code>/writing-for-agents</code> (escrever skills e <code>AGENTS.md</code>).
+    </p>
+
+    <footer class="lesson-footer">
+      <p>Voltar para: <a href="../lessons/0001-the-four-failure-modes-and-skill-map.html">Lição 0001 — Os 4 Modos de Falha e o Mapa de Skills</a> · Fonte primária: <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></p>
+    </footer>
+  </main>
+</body>
+</html>
